@@ -1,0 +1,12 @@
+singleton I18n 1.0 I18n.qml
+singleton Theme 1.0 Theme.qml
+singleton ShellState 1.0 ShellState.qml
+CanvasMinimap 1.0 CanvasMinimap.qml
+ControlCenter 1.0 ControlCenter.qml
+Bar 1.0 Bar.qml
+Dashboard 1.0 Dashboard.qml
+MinimapOverlay 1.0 MinimapOverlay.qml
+PowerMenu 1.0 PowerMenu.qml
+Cheatsheet 1.0 Cheatsheet.qml
+Osd 1.0 Osd.qml
+Launcher 1.0 Launcher.qml

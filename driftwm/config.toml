@@ -1,0 +1,119 @@
+mod_key = "super"
+window_placement = "auto"
+focus_follows_mouse = false
+
+autostart = [
+    "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1",
+    "swaync",
+    "wl-paste --type text --watch cliphist store",
+    "wl-paste --type image --watch cliphist store",
+    "quickshell"
+]
+
+# Decommenta se usi layout italiano
+# [input.keyboard]
+# layout = "it"
+
+[navigation]
+anchors = [[0, 0], [-2400, 0], [2400, 0], [0, -1600], [0, 1600]]
+
+[navigation.bookmarks]
+"1" = [0, 0]
+"2" = [2400, 0]
+"3" = [0, -1600]
+"4" = [-2400, 0]
+
+[decorations]
+default_mode = "minimal"
+bg_color = "#1D1B20"
+fg_color = "#E6E0E9"
+border_width = 2
+border_color = "#2B2930"
+border_color_focused = "#D0BCFF"
+corner_radius = 16
+title_bar_height = 28
+
+[effects]
+blur_radius = 6
+blur_strength = 1.25
+animation_scale = 0.88
+
+[background]
+type = "shader"
+path = "~/.config/driftwm/bg.glsl"
+animate_fps = 60
+
+[cursor]
+size = 24
+inactive_opacity = 0.5
+
+[session]
+suspend_on_close = false
+restore_windows = false
+
+[output.outline]
+color = "#EFB8C8"
+thickness = 1
+opacity = 0.45
+
+# Configurazione automatica per qualsiasi monitor (singolo o multi-monitor)
+[[outputs]]
+name = "*"
+mode = "max"
+scale = 1.0
+
+[keybindings]
+# Shell & Overlays (via Quickshell IPC)
+"mod+g" = "spawn qs ipc call shell toggleDashboard"
+"mod+m" = "spawn qs ipc call shell toggleMinimap"
+"mod+Escape" = "spawn qs ipc call shell togglePower"
+"mod+F1" = "spawn qs ipc call shell toggleCheatsheet"
+"mod+Shift+t" = "spawn qs ipc call shell cycleTheme"
+"mod+n" = "spawn swaync-client -t -sw"
+
+# App principali
+"mod+Return" = "spawn kitty"
+"mod+d" = "spawn qs ipc call shell toggleLauncher"
+"mod+b" = "spawn zen-browser"
+"mod+e" = "spawn kitty -e yazi"
+"mod+Shift+e" = "spawn emacs"
+
+# Utility (Clipboard, OCR, Color Picker, Screenshot)
+"mod+v" = "spawn ~/.config/driftwm/scripts/clipboard.sh"
+"mod+Shift+o" = "spawn ~/.config/driftwm/scripts/ocr-screenshot.sh"
+"mod+Shift+p" = "spawn hyprpicker -a"
+"Print" = "spawn sh -c 'grim -g \"$(slurp)\" - | wl-copy'"
+"mod+Print" = "spawn sh -c 'mkdir -p ~/Pictures/Screenshots && grim ~/Pictures/Screenshots/$(date +%Y%m%d_%H%M%S).png'"
+
+# Finestre & telecamera
+"mod+q" = "close-window"
+"mod+x" = "suspend-window"
+"mod+c" = "center-window"
+"mod+z" = "fit-window"
+"mod+w" = "zoom-to-fit"
+"mod+f" = "toggle-fullscreen"
+"mod+t" = "toggle-pin-to-screen"
+
+# Reload
+"mod+Shift+c" = "reload-config"
+"mod+Shift+r" = "spawn sh -c 'killall quickshell; quickshell & disown'"
+
+# Audio collegato al nostro OSD M3 nativo
+"XF86AudioRaiseVolume" = "spawn sh -c 'wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+ && qs ipc call shell showOsd'"
+"XF86AudioLowerVolume" = "spawn sh -c 'wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && qs ipc call shell showOsd'"
+"XF86AudioMute" = "spawn sh -c 'wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && qs ipc call shell showOsd'"
+
+[[window_rules]]
+app_id = "kitty"
+opacity = 0.88
+blur = true
+border_color_focused = "#D0BCFF"
+
+[[window_rules]]
+app_id = "steam_app_*"
+opacity = 1.0
+
+[[window_rules]]
+title = "Picture-in-Picture"
+pinned_to_screen = true
+opacity = 1.0
