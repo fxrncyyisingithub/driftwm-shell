@@ -20,7 +20,7 @@ Item {
         radius: Theme.shapeS
         color: Theme.primary
         opacity: (root.interactive && mouse.containsMouse) ? (mouse.pressed ? Theme.statePressed : Theme.stateHover) : 0
-        Behavior on opacity { NumberAnimation { duration: Motion.short2 } }
+        Behavior on opacity { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.short2 } }
     }
 
     Text {

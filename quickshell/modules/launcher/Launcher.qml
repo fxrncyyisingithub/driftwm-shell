@@ -199,7 +199,7 @@ Variants {
             Rectangle {
                 id: card
                 property real prog: launcherWin.activeHere ? 1.0 : 0.0
-                Behavior on prog {
+                Behavior on prog { enabled: Config.animationsEnabled;
                     NumberAnimation {
                         duration: Config.animationsEnabled ? (launcherWin.activeHere ? 260 : 160) : 1
                         easing.type: launcherWin.activeHere ? Easing.OutExpo : Easing.InCubic
@@ -217,7 +217,7 @@ Variants {
                 opacity: prog
                 scale: 0.92 + 0.08 * prog
 
-                Behavior on height { NumberAnimation { duration: Config.animationsEnabled ? 200 : 1; easing.type: Easing.OutExpo } }
+                Behavior on height { enabled: Config.animationsEnabled; NumberAnimation { duration: Config.animationsEnabled ? 200 : 1; easing.type: Easing.OutExpo } }
 
                 MouseArea { anchors.fill: parent }
 
@@ -356,7 +356,7 @@ Variants {
                                     implicitWidth: 36; implicitHeight: 36
                                     radius: parent.parent.isSel ? 18 : 12
                                     color: parent.parent.isSel ? Theme.primaryContainer : Theme.surfaceHigh
-                                    Behavior on radius { NumberAnimation { duration: Config.animationsEnabled ? 160 : 1; easing.type: Easing.OutBack } }
+                                    Behavior on radius { enabled: Config.animationsEnabled; NumberAnimation { duration: Config.animationsEnabled ? 160 : 1; easing.type: Easing.OutBack } }
 
                                     property string resolvedIcon: modelData.iconName !== "" ? Quickshell.iconPath(modelData.iconName, true) : ""
 

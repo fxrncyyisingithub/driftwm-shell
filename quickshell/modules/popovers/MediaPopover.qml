@@ -63,7 +63,7 @@ Variants {
             Rectangle {
                 id: card
                 property real prog: mpWin.activeHere ? 1.0 : 0.0
-                Behavior on prog {
+                Behavior on prog { enabled: Config.animationsEnabled;
                     NumberAnimation {
                         duration: mpWin.activeHere ? Motion.medium1 : Motion.short3
                         easing.type: mpWin.activeHere ? Motion.emphasizedDecelerate : Motion.standardIn
@@ -155,7 +155,7 @@ Variants {
                                 width: parent.width * mpWin.mediaRatio
                                 height: parent.height; radius: 3
                                 color: Theme.tertiary
-                                Behavior on width { NumberAnimation { duration: 220 } }
+                                Behavior on width { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(220) } }
                             }
                         }
                         RowLayout {
@@ -179,7 +179,7 @@ Variants {
                         Rectangle {
                             implicitWidth: 52; implicitHeight: 34; radius: (ShellState.activePlayer && ShellState.activePlayer.isPlaying) ? 12 : 17
                             color: Theme.tertiary
-                            Behavior on radius { NumberAnimation { duration: 180; easing.type: Easing.OutBack } }
+                            Behavior on radius { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(180); easing.type: Easing.OutBack } }
                             Text {
                                 anchors.centerIn: parent
                                 text: (ShellState.activePlayer && ShellState.activePlayer.isPlaying) ? "󰏤" : "󰐊"

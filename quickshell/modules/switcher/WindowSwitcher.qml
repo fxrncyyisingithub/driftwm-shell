@@ -116,7 +116,7 @@ Variants {
             Rectangle {
                 id: swCard
                 property real prog: swWin.activeHere ? 1.0 : 0.0
-                Behavior on prog {
+                Behavior on prog { enabled: Config.animationsEnabled;
                     NumberAnimation {
                         duration: swWin.activeHere ? Motion.medium1 : Motion.short3
                         easing.type: swWin.activeHere ? Motion.emphasizedDecelerate : Motion.standardIn
@@ -159,7 +159,7 @@ Variants {
                         model: swWin.items
 
                         highlightFollowsCurrentItem: true
-                        highlightMoveDuration: 150
+                        highlightMoveDuration: Motion.dur(150)
                         highlight: Rectangle { radius: 18; color: Theme.secondaryContainer }
 
                         delegate: Item {

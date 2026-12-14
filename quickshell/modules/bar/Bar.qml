@@ -36,9 +36,9 @@ Variants {
                     radius: fabM.pressed ? 12 : (fabM.containsMouse ? 15 : 19)
                     color: fabM.containsMouse ? Theme.primary : Theme.primaryContainer
                     scale: fabM.pressed ? 0.90 : (fabM.containsMouse ? 1.05 : 1.0)
-                    Behavior on color { ColorAnimation { duration: 160 } }
-                    Behavior on radius { NumberAnimation { duration: 180; easing.type: Easing.OutBack } }
-                    Behavior on scale { SpringAnimation { spring: 5.5; damping: 0.35 } }
+                    Behavior on color { enabled: Config.animationsEnabled; ColorAnimation { duration: Motion.dur(160) } }
+                    Behavior on radius { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(180); easing.type: Easing.OutBack } }
+                    Behavior on scale { enabled: Config.animationsEnabled; SpringAnimation { spring: 5.5; damping: 0.35 } }
 
                     Text { anchors.centerIn: parent; text: Config.logoGlyph; color: fabM.containsMouse ? Theme.fgOnPrimary : Theme.fgOnPrimaryContainer; font.family: Theme.font; font.pixelSize: 17 }
                     MouseArea {
@@ -56,8 +56,8 @@ Variants {
                     radius: ShellState.dashboardOpen ? 14 : 19
                     color: ShellState.dashboardOpen ? Theme.secondaryContainer : (dashM.containsMouse ? Theme.surfaceHigh : Theme.surfaceContainer)
                     scale: dashM.pressed ? 0.92 : 1.0
-                    Behavior on color { ColorAnimation { duration: 160 } }
-                    Behavior on radius { NumberAnimation { duration: 180; easing.type: Easing.OutBack } }
+                    Behavior on color { enabled: Config.animationsEnabled; ColorAnimation { duration: Motion.dur(160) } }
+                    Behavior on radius { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(180); easing.type: Easing.OutBack } }
 
                     Text { anchors.centerIn: parent; text: "󰕮"; color: ShellState.dashboardOpen ? Theme.fgOnSecondaryContainer : Theme.fgOnSurfaceVariant; font.family: Theme.mono; font.pixelSize: 15 }
                     MouseArea {
@@ -88,8 +88,8 @@ Variants {
                                 implicitHeight: 28
                                 radius: 14
                                 color: isNear ? Theme.primaryContainer : (bmM.containsMouse ? Theme.surfaceHigh : "transparent")
-                                Behavior on implicitWidth { NumberAnimation { duration: 220; easing.type: Easing.OutExpo } }
-                                Behavior on color { ColorAnimation { duration: 160 } }
+                                Behavior on implicitWidth { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(220); easing.type: Easing.OutExpo } }
+                                Behavior on color { enabled: Config.animationsEnabled; ColorAnimation { duration: Motion.dur(160) } }
 
                                 Text {
                                     id: bmLbl
@@ -115,7 +115,7 @@ Variants {
                     radius: 19
                     color: Theme.surfaceContainer
                     clip: true
-                    Behavior on implicitWidth { NumberAnimation { duration: 240; easing.type: Easing.OutExpo } }
+                    Behavior on implicitWidth { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(240); easing.type: Easing.OutExpo } }
 
                     Row {
                         id: taskRow
@@ -142,9 +142,9 @@ Variants {
                                 radius: modelData.activated ? 15 : 11
                                 color: modelData.activated ? Theme.secondaryContainer : (wM.containsMouse ? Theme.surfaceHigh : "transparent")
                                 scale: wM.pressed ? 0.93 : 1.0
-                                Behavior on color { ColorAnimation { duration: 160 } }
-                                Behavior on radius { NumberAnimation { duration: 180; easing.type: Easing.OutBack } }
-                                Behavior on scale { SpringAnimation { spring: 5.5; damping: 0.38 } }
+                                Behavior on color { enabled: Config.animationsEnabled; ColorAnimation { duration: Motion.dur(160) } }
+                                Behavior on radius { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(180); easing.type: Easing.OutBack } }
+                                Behavior on scale { enabled: Config.animationsEnabled; SpringAnimation { spring: 5.5; damping: 0.38 } }
 
                                 Row {
                                     id: itemRow
@@ -197,8 +197,8 @@ Variants {
                     radius: 19
                     color: (ShellState.clockPopoverOpen && ShellState.clockPopoverScreen === barWindow.modelData) ? Theme.primaryContainer : (cM.containsMouse ? Theme.surfaceHigh : Theme.surfaceContainer)
                     scale: cM.pressed ? 0.94 : 1.0
-                    Behavior on color { ColorAnimation { duration: 180 } }
-                    Behavior on scale { SpringAnimation { spring: 5.5; damping: 0.38 } }
+                    Behavior on color { enabled: Config.animationsEnabled; ColorAnimation { duration: Motion.dur(180) } }
+                    Behavior on scale { enabled: Config.animationsEnabled; SpringAnimation { spring: 5.5; damping: 0.38 } }
 
                     Row {
                         id: cRow
@@ -227,7 +227,7 @@ Variants {
                     radius: 19
                     color: (ShellState.mediaPopoverOpen && ShellState.mediaPopoverScreen === barWindow.modelData) ? Theme.tertiaryContainer : (mmM.containsMouse ? Theme.surfaceHigh : Theme.surfaceContainer)
                     clip: true
-                    Behavior on color { ColorAnimation { duration: 160 } }
+                    Behavior on color { enabled: Config.animationsEnabled; ColorAnimation { duration: Motion.dur(160) } }
 
                     Row {
                         id: mmRow
@@ -252,7 +252,7 @@ Variants {
                                     height: Math.max(3, Math.min(14, (modelData / 100.0) * 14))
                                     radius: 1.25
                                     color: Theme.tertiary
-                                    Behavior on height { NumberAnimation { duration: 75 } }
+                                    Behavior on height { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(75) } }
                                 }
                             }
                         }
@@ -297,8 +297,8 @@ Variants {
                     radius: 19
                     color: ShellState.minimapOpen ? Theme.tertiaryContainer : (rM.containsMouse ? Theme.surfaceHigh : Theme.surfaceContainer)
                     scale: rM.pressed ? 0.93 : 1.0
-                    Behavior on color { ColorAnimation { duration: 160 } }
-                    Behavior on scale { SpringAnimation { spring: 5.5; damping: 0.38 } }
+                    Behavior on color { enabled: Config.animationsEnabled; ColorAnimation { duration: Motion.dur(160) } }
+                    Behavior on scale { enabled: Config.animationsEnabled; SpringAnimation { spring: 5.5; damping: 0.38 } }
 
                     Row {
                         id: rRow; anchors.centerIn: parent; spacing: 6
@@ -368,9 +368,9 @@ Variants {
                     radius: activeState ? 15 : 19
                     color: activeState ? Theme.primaryContainer : (sM.containsMouse ? Theme.surfaceHigh : Theme.surfaceContainer)
                     scale: sM.pressed ? 0.94 : 1.0
-                    Behavior on color { ColorAnimation { duration: 180 } }
-                    Behavior on radius { NumberAnimation { duration: 200; easing.type: Easing.OutBack } }
-                    Behavior on scale { SpringAnimation { spring: 5.5; damping: 0.38 } }
+                    Behavior on color { enabled: Config.animationsEnabled; ColorAnimation { duration: Motion.dur(180) } }
+                    Behavior on radius { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(200); easing.type: Easing.OutBack } }
+                    Behavior on scale { enabled: Config.animationsEnabled; SpringAnimation { spring: 5.5; damping: 0.38 } }
 
                     Row {
                         id: sysRow; anchors.centerIn: parent; spacing: 11

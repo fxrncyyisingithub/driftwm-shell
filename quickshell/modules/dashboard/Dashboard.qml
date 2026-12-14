@@ -167,7 +167,7 @@ Variants {
             Rectangle {
                 id: card
                 property real prog: dashWin.activeHere ? 1.0 : 0.0
-                Behavior on prog {
+                Behavior on prog { enabled: Config.animationsEnabled;
                     NumberAnimation {
                         duration: Config.animationsEnabled ? (dashWin.activeHere ? 280 : 170) : 1
                         easing.type: dashWin.activeHere ? Easing.OutExpo : Easing.InCubic
@@ -261,7 +261,7 @@ Variants {
                                     border.width: Theme.schemeIndex === index ? 3 : 0
                                     border.color: Theme.fgOnSurface
                                     scale: thPick.pressed ? 0.85 : (Theme.schemeIndex === index ? 1.12 : 1.0)
-                                    Behavior on scale { SpringAnimation { spring: 6.0; damping: 0.38 } }
+                                    Behavior on scale { enabled: Config.animationsEnabled; SpringAnimation { spring: 6.0; damping: 0.38 } }
                                     MouseArea { id: thPick; anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Theme.setScheme(index) }
                                 }
                             }
@@ -337,7 +337,7 @@ Variants {
                                             Layout.fillWidth: true; height: 9; radius: 4.5; color: Theme.surfaceMax
                                             Rectangle {
                                                 width: parent.width * (ShellState.cpuPct / 100.0); height: parent.height; radius: 4.5; color: Theme.primary
-                                                Behavior on width { NumberAnimation { duration: 350; easing.type: Easing.OutCubic } }
+                                                Behavior on width { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(350); easing.type: Easing.OutCubic } }
                                             }
                                         }
                                         Text { text: `${ShellState.cpuPct}%`; color: Theme.fgOnSurface; font.family: Theme.font; font.pixelSize: 10; font.bold: true; Layout.preferredWidth: 68; horizontalAlignment: Text.AlignRight }
@@ -350,7 +350,7 @@ Variants {
                                             Layout.fillWidth: true; height: 9; radius: 4.5; color: Theme.surfaceMax
                                             Rectangle {
                                                 width: parent.width * (ShellState.ramPct / 100.0); height: parent.height; radius: 4.5; color: Theme.secondary
-                                                Behavior on width { NumberAnimation { duration: 350; easing.type: Easing.OutCubic } }
+                                                Behavior on width { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(350); easing.type: Easing.OutCubic } }
                                             }
                                         }
                                         Text { text: ShellState.ramTxt; color: Theme.fgOnSurface; font.family: Theme.font; font.pixelSize: 10; font.bold: true; Layout.preferredWidth: 68; horizontalAlignment: Text.AlignRight }
@@ -363,7 +363,7 @@ Variants {
                                             Layout.fillWidth: true; height: 9; radius: 4.5; color: Theme.surfaceMax
                                             Rectangle {
                                                 width: parent.width * (ShellState.gpuLoad / 100.0); height: parent.height; radius: 4.5; color: Theme.tertiary
-                                                Behavior on width { NumberAnimation { duration: 350; easing.type: Easing.OutCubic } }
+                                                Behavior on width { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(350); easing.type: Easing.OutCubic } }
                                             }
                                         }
                                         Text { text: `${ShellState.gpuLoad}% ${ShellState.gpuTemp}\u00b0`; color: Theme.fgOnSurface; font.family: Theme.font; font.pixelSize: 10; font.bold: true; Layout.preferredWidth: 68; horizontalAlignment: Text.AlignRight }
@@ -418,7 +418,7 @@ Variants {
                                                     width: parent.width * Math.max(0, Math.min(1, ShellState.volPct / 100.0))
                                                     height: parent.height; radius: 5
                                                     color: ShellState.isMuted ? Theme.outline : Theme.primary
-                                                    Behavior on width { NumberAnimation { duration: 100 } }
+                                                    Behavior on width { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(100) } }
                                                 }
                                             }
 
@@ -485,7 +485,7 @@ Variants {
                                             }
                                             MouseArea {
                                                 id: ecoMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                                                onClicked: Config.shaderEco = !Config.shaderEco; Config.save(); ShaderService.scheduleApply()
+                                                onClicked: { Config.shaderEco = !Config.shaderEco; Config.save(); ShaderService.scheduleApply(); }
                                             }
                                         }
                                     }
@@ -554,7 +554,7 @@ Variants {
                                                 width: parent.width * dashWin.mediaRatio
                                                 height: parent.height; radius: 3
                                                 color: Theme.tertiary
-                                                Behavior on width { NumberAnimation { duration: 250 } }
+                                                Behavior on width { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(250) } }
                                             }
                                         }
                                         RowLayout {
@@ -582,7 +582,7 @@ Variants {
                                                 radius: 3
                                                 color: Theme.tertiary
                                                 opacity: 0.88
-                                                Behavior on height { NumberAnimation { duration: 70 } }
+                                                Behavior on height { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(70) } }
                                             }
                                         }
                                     }
@@ -647,7 +647,7 @@ Variants {
                                         implicitHeight: 36; radius: 18; clip: true
                                         color: bH.containsMouse ? Theme.primaryContainer : Theme.surfaceHigh
                                         scale: bH.pressed ? 0.94 : 1.0
-                                        Behavior on scale { SpringAnimation { spring: 5.5; damping: 0.35 } }
+                                        Behavior on scale { enabled: Config.animationsEnabled; SpringAnimation { spring: 5.5; damping: 0.35 } }
 
                                         Text {
                                             anchors.verticalCenter: parent.verticalCenter
@@ -704,8 +704,8 @@ Variants {
                                         implicitHeight: 46; radius: 16; clip: true
                                         color: uH.containsMouse ? Theme.secondaryContainer : Theme.surfaceHigh
                                         scale: uH.pressed ? 0.94 : 1.0
-                                        Behavior on color { ColorAnimation { duration: 150 } }
-                                        Behavior on scale { SpringAnimation { spring: 5.5; damping: 0.35 } }
+                                        Behavior on color { enabled: Config.animationsEnabled; ColorAnimation { duration: Motion.dur(150) } }
+                                        Behavior on scale { enabled: Config.animationsEnabled; SpringAnimation { spring: 5.5; damping: 0.35 } }
 
                                         RowLayout {
                                             anchors.fill: parent; anchors.leftMargin: 10; anchors.rightMargin: 10; spacing: 7

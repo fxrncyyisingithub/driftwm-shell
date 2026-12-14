@@ -26,7 +26,7 @@ Item {
         color: root.variant === "filled" ? Theme.surfaceHigh : "transparent"
         border.width: 1
         border.color: root.invalid ? Theme.error : (root.focused ? Theme.primary : Theme.outlineVariant)
-        Behavior on border.color { ColorAnimation { duration: Motion.short2 } }
+        Behavior on border.color { enabled: Config.animationsEnabled; ColorAnimation { duration: Motion.short2 } }
     }
 
     Text {

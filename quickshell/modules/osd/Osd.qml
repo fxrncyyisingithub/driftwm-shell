@@ -28,7 +28,7 @@ Variants {
         Rectangle {
             id: osdPill
             property real prog: osdWin.activeHere ? 1.0 : 0.0
-            Behavior on prog {
+            Behavior on prog { enabled: Config.animationsEnabled;
                 NumberAnimation {
                     duration: osdWin.activeHere ? Motion.medium1 : Motion.short3
                     easing.type: osdWin.activeHere ? Motion.overshoot : Motion.standardIn
@@ -45,7 +45,7 @@ Variants {
             border.color: Theme.outlineVariant
             opacity: prog
 
-            Behavior on width { NumberAnimation { duration: Motion.short3; easing.type: Motion.standard } }
+            Behavior on width { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.short3; easing.type: Motion.standard } }
 
             RowLayout {
                 anchors.fill: parent
@@ -89,7 +89,7 @@ Variants {
                             if (osdWin.mode === "zoom") return Theme.tertiary;
                             return ShellState.isMuted ? Theme.error : (ShellState.volPct > 100 ? Theme.tertiary : Theme.primary);
                         }
-                        Behavior on width { NumberAnimation { duration: Motion.short2; easing.type: Motion.standard } }
+                        Behavior on width { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.short2; easing.type: Motion.standard } }
                     }
                 }
 

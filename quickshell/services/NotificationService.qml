@@ -71,6 +71,7 @@ Singleton {
             time: Date.now(),
             read: false,
             alive: true,
+            closed: false,
             notif: n
         };
     }
@@ -83,8 +84,9 @@ Singleton {
 
         try {
             n.closed.connect(function() {
-                entry.notif = null;
+                entry.closed = true;
                 entry.alive = false;
+                entry.notif = null;
                 svc._removeLive(entry.id);
             });
         } catch (e) {}
@@ -110,16 +112,23 @@ Singleton {
         }
     }
 
+    function _safeDismiss(entry) {
+        if (!entry) return;
+        const canDismiss = entry.alive && !entry.closed && entry.notif !== null && entry.notif !== undefined;
+        const n = entry.notif;
+        entry.alive = false;
+        entry.closed = true;
+        entry.notif = null;
+        if (canDismiss && n) {
+            try { n.tracked = false; } catch (e) {}
+            try { n.dismiss(); } catch (e) {}
+        }
+    }
+
     function _dropLive(entry) {
         if (!entry) return;
-        const n = entry.notif;
-        entry.notif = null;
-        entry.alive = false;
         _removeLive(entry.id);
-        if (n) {
-            try { n.dismiss(); } catch (e) {}
-            try { n.tracked = false; } catch (e) {}
-        }
+        _safeDismiss(entry);
     }
 
     function dismiss(entry) {
@@ -131,13 +140,7 @@ Singleton {
         svc.live = [];
         svc.revision++;
         for (let i = 0; i < items.length; i++) {
-            const n = items[i].notif;
-            items[i].notif = null;
-            items[i].alive = false;
-            if (n) {
-                try { n.dismiss(); } catch (e) {}
-                try { n.tracked = false; } catch (e) {}
-            }
+            _safeDismiss(items[i]);
         }
     }
 

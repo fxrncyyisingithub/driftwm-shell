@@ -78,7 +78,7 @@ Variants {
             Rectangle {
                 id: card
                 property real prog: setWin.activeHere ? 1.0 : 0.0
-                Behavior on prog {
+                Behavior on prog { enabled: Config.animationsEnabled;
                     NumberAnimation {
                         duration: Config.animationsEnabled ? (setWin.activeHere ? 260 : 160) : 1
                         easing.type: setWin.activeHere ? Easing.OutExpo : Easing.InCubic

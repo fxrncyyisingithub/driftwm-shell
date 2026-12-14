@@ -35,7 +35,7 @@ Variants {
             Rectangle {
                 id: ncCard
                 property real prog: ncWin.activeHere ? 1.0 : 0.0
-                Behavior on prog {
+                Behavior on prog { enabled: Config.animationsEnabled;
                     NumberAnimation {
                         duration: ncWin.activeHere ? Motion.medium1 : Motion.short3
                         easing.type: ncWin.activeHere ? Motion.emphasizedDecelerate : Motion.standardIn

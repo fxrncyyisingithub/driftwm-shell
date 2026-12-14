@@ -32,7 +32,7 @@ Item {
             height: parent.height
             radius: 3
             color: root.enabled ? Theme.primary : Theme.outline
-            Behavior on width { NumberAnimation { duration: Motion.short2; easing.type: Motion.standard } }
+            Behavior on width { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.short2; easing.type: Motion.standard } }
         }
     }
 
@@ -45,8 +45,8 @@ Item {
         x: root.ratio * (parent.width - width)
         color: root.enabled ? Theme.primary : Theme.outline
         scale: mouse.pressed ? 1.15 : (mouse.containsMouse ? 1.05 : 1.0)
-        Behavior on x { NumberAnimation { duration: Motion.short2; easing.type: Motion.standard } }
-        Behavior on scale { NumberAnimation { duration: Motion.short2; easing.type: Motion.emphasized } }
+        Behavior on x { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.short2; easing.type: Motion.standard } }
+        Behavior on scale { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.short2; easing.type: Motion.emphasized } }
 
         Rectangle {
             anchors.centerIn: parent

@@ -207,8 +207,8 @@ Rectangle {
             border.width: (dragging || modelData.active) ? 1.5 : 1
             border.color: dragging ? Theme.tertiary : (modelData.active ? Theme.primary : Theme.outlineVariant)
 
-            Behavior on x { enabled: !winRect.dragging; NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
-            Behavior on y { enabled: !winRect.dragging; NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
+            Behavior on x { enabled: Config.animationsEnabled && !winRect.dragging; NumberAnimation { duration: Motion.dur(160); easing.type: Easing.OutCubic } }
+            Behavior on y { enabled: Config.animationsEnabled && !winRect.dragging; NumberAnimation { duration: Motion.dur(160); easing.type: Easing.OutCubic } }
 
             Text {
                 anchors.centerIn: parent
@@ -286,10 +286,10 @@ Rectangle {
             border.width: 2
             border.color: modelData.active ? Theme.primary : Theme.tertiary
 
-            Behavior on x { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
-            Behavior on y { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
-            Behavior on width { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
-            Behavior on height { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
+            Behavior on x { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(160); easing.type: Easing.OutCubic } }
+            Behavior on y { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(160); easing.type: Easing.OutCubic } }
+            Behavior on width { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(160); easing.type: Easing.OutCubic } }
+            Behavior on height { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(160); easing.type: Easing.OutCubic } }
 
             Rectangle {
                 anchors.top: parent.top

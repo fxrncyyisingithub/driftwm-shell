@@ -35,7 +35,7 @@ Item {
             height: 4
             radius: 2
             color: root.color
-            Behavior on width { NumberAnimation { duration: Motion.short3; easing.type: Motion.standard } }
+            Behavior on width { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.short3; easing.type: Motion.standard } }
         }
 
         Item {

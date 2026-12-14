@@ -34,7 +34,7 @@ Variants {
             Rectangle {
                 id: mmCard
                 property real prog: mmWin.activeHere ? 1.0 : 0.0
-                Behavior on prog {
+                Behavior on prog { enabled: Config.animationsEnabled;
                     NumberAnimation {
                         duration: mmWin.activeHere ? Motion.medium1 : Motion.short3
                         easing.type: mmWin.activeHere ? Motion.emphasizedDecelerate : Motion.standardIn

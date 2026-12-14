@@ -54,7 +54,7 @@ Variants {
             ColumnLayout {
                 id: pwrBox
                 property real prog: pwrWin.activeHere ? 1.0 : 0.0
-                Behavior on prog {
+                Behavior on prog { enabled: Config.animationsEnabled;
                     NumberAnimation {
                         duration: pwrWin.activeHere ? Motion.medium1 : Motion.short3
                         easing.type: pwrWin.activeHere ? Motion.emphasizedDecelerate : Motion.standardIn
@@ -84,9 +84,9 @@ Variants {
                             color: pmH.containsMouse ? Theme.primaryContainer : Theme.surfaceLow
                             border.width: 1; border.color: pmH.containsMouse ? modelData.accent : Theme.outlineVariant
                             scale: pmH.pressed ? 0.92 : (pmH.containsMouse ? 1.06 : 1.0)
-                            Behavior on radius { NumberAnimation { duration: Motion.medium2; easing.type: Motion.emphasized } }
-                            Behavior on color { ColorAnimation { duration: Motion.short3 } }
-                            Behavior on scale { SpringAnimation { spring: Motion.snappySpring; damping: Motion.snappyDamping } }
+                            Behavior on radius { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.medium2; easing.type: Motion.emphasized } }
+                            Behavior on color { enabled: Config.animationsEnabled; ColorAnimation { duration: Motion.short3 } }
+                            Behavior on scale { enabled: Config.animationsEnabled; SpringAnimation { spring: Motion.snappySpring; damping: Motion.snappyDamping } }
 
                             Column {
                                 anchors.centerIn: parent; spacing: 10

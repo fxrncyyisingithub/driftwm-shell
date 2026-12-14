@@ -22,7 +22,7 @@ Variants {
         anchors { top: true; right: true }
         margins.top: 60
         margins.right: 14
-        implicitWidth: 390
+        implicitWidth: 396
         implicitHeight: Math.max(0, stack.implicitHeight)
         color: "transparent"
         visible: activeHere && !NotificationService.dnd && !ShellState.lockRequested && items.length > 0
@@ -39,16 +39,43 @@ Variants {
                     id: card
                     required property var modelData
                     readonly property bool critical: NotificationService.isCritical(modelData)
+                    readonly property int timeoutMs: card.critical ? 12000 : Math.max(2500, (typeof Config.notificationsTimeout === "number" && Config.notificationsTimeout > 0) ? Config.notificationsTimeout : 5000)
+
+                    property real life: 1.0
+                    property real enterProg: 0.0
+
+                    Component.onCompleted: enterProg = 1.0
 
                     width: stack.width
-                    height: content.implicitHeight + 26
+                    height: content.implicitHeight + 28
                     radius: Theme.shapeL
                     color: cardHover.containsMouse ? Theme.surfaceHigh : Theme.surfaceContainer
                     border.width: 1
                     border.color: card.critical ? Theme.error : Theme.outlineVariant
-                    opacity: 0.98
+                    opacity: 0.98 * enterProg
 
-                    Behavior on color { ColorAnimation { duration: Motion.short2 } }
+                    Behavior on enterProg {
+                        enabled: Config.animationsEnabled
+                        NumberAnimation { duration: Motion.medium1; easing.type: Motion.emphasizedDecelerate }
+                    }
+                    Behavior on color {
+                        enabled: Config.animationsEnabled
+                        ColorAnimation { duration: Motion.short2 }
+                    }
+
+                    transform: Translate { x: (1.0 - card.enterProg) * 32 }
+
+                    NumberAnimation {
+                        id: lifeAnim
+                        target: card
+                        property: "life"
+                        from: 1.0
+                        to: 0.0
+                        duration: card.timeoutMs
+                        running: true
+                        paused: cardHover.containsMouse
+                        onFinished: if (card.life <= 0.01) NotificationService.dismiss(card.modelData)
+                    }
 
                     MouseArea {
                         id: cardHover
@@ -123,17 +150,28 @@ Variants {
                             elide: Text.ElideRight
                         }
 
-                        Rectangle {
+                        RowLayout {
                             visible: (card.modelData.progress !== undefined && card.modelData.progress >= 0)
                             width: parent.width
-                            height: 6
-                            radius: 3
-                            color: Theme.surfaceMax
+                            spacing: 8
                             Rectangle {
-                                width: parent.width * Math.max(0, Math.min(1, (card.modelData.progress || 0) / 100.0))
-                                height: parent.height
+                                Layout.fillWidth: true
+                                height: 6
                                 radius: 3
-                                color: card.critical ? Theme.error : Theme.primary
+                                color: Theme.surfaceMax
+                                Rectangle {
+                                    width: parent.width * Math.max(0, Math.min(1, (card.modelData.progress || 0) / 100.0))
+                                    height: parent.height
+                                    radius: 3
+                                    color: Theme.secondary
+                                }
+                            }
+                            Text {
+                                text: `${Math.round(card.modelData.progress || 0)}%`
+                                color: Theme.fgOnSurfaceVariant
+                                font.family: Theme.mono
+                                font.pixelSize: 10
+                                font.bold: true
                             }
                         }
 
@@ -171,13 +209,23 @@ Variants {
                                 }
                             }
                         }
-                    }
 
-                    Timer {
-                        interval: card.critical ? 12000 : Math.max(2500, (typeof Config.notificationsTimeout === "number" && Config.notificationsTimeout > 0) ? Config.notificationsTimeout : 5000)
-                        running: !cardHover.containsMouse
-                        repeat: false
-                        onTriggered: NotificationService.dismiss(card.modelData)
+                        // Barra countdown live, incassata dentro il padding della card
+                        Item { width: 1; height: 2 }
+                        Rectangle {
+                            width: parent.width
+                            height: 4
+                            radius: 2
+                            color: Theme.surfaceMax
+
+                            Rectangle {
+                                anchors { left: parent.left; top: parent.top; bottom: parent.bottom }
+                                width: parent.width * Math.max(0.0, Math.min(1.0, card.life))
+                                radius: 2
+                                color: card.critical ? Theme.error : Theme.primary
+                                opacity: cardHover.containsMouse ? 0.45 : 0.95
+                            }
+                        }
                     }
                 }
             }

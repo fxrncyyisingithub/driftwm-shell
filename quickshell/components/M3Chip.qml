@@ -24,14 +24,14 @@ Item {
                              : (root.variant === "assist" ? Theme.surfaceLow : "transparent")
         border.width: root.selected ? 0 : 1
         border.color: Theme.outline
-        Behavior on color { ColorAnimation { duration: Motion.short3 } }
+        Behavior on color { enabled: Config.animationsEnabled; ColorAnimation { duration: Motion.short3 } }
 
         Rectangle {
             anchors.fill: parent
             radius: parent.radius
             color: root.selected ? Theme.fgOnSecondaryContainer : Theme.primary
             opacity: mouse.containsMouse ? (mouse.pressed ? Theme.statePressed : Theme.stateHover) : 0
-            Behavior on opacity { NumberAnimation { duration: Motion.short2 } }
+            Behavior on opacity { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.short2 } }
         }
 
         Row {

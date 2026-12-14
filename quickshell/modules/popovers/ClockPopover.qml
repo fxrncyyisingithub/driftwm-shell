@@ -57,7 +57,7 @@ Variants {
             Rectangle {
                 id: card
                 property real prog: cpWin.activeHere ? 1.0 : 0.0
-                Behavior on prog {
+                Behavior on prog { enabled: Config.animationsEnabled;
                     NumberAnimation {
                         duration: cpWin.activeHere ? Motion.medium1 : Motion.short3
                         easing.type: cpWin.activeHere ? Motion.emphasizedDecelerate : Motion.standardIn

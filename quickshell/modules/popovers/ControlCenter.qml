@@ -22,7 +22,7 @@ PopupWindow {
         id: popupCard
         property real animProgress: controlPopup.shouldShow ? 1.0 : 0.0
 
-        Behavior on animProgress {
+        Behavior on animProgress { enabled: Config.animationsEnabled;
             NumberAnimation {
                 duration: controlPopup.shouldShow ? 280 : 170
                 easing.type: controlPopup.shouldShow ? Easing.OutExpo : Easing.InCubic
@@ -76,7 +76,7 @@ PopupWindow {
                     implicitWidth: 36; implicitHeight: 36; radius: 18
                     color: dashBtn.containsMouse ? Theme.primaryContainer : Theme.surfaceHigh
                     scale: dashBtn.pressed ? 0.88 : 1.0
-                    Behavior on scale { SpringAnimation { spring: 6.0; damping: 0.35 } }
+                    Behavior on scale { enabled: Config.animationsEnabled; SpringAnimation { spring: 6.0; damping: 0.35 } }
                     Text { anchors.centerIn: parent; text: "󰕮"; color: Theme.primary; font.family: Theme.font; font.pixelSize: 15 }
                     MouseArea {
                         id: dashBtn; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -89,7 +89,7 @@ PopupWindow {
                     implicitWidth: 36; implicitHeight: 36; radius: 18
                     color: pwrBtn.containsMouse ? Theme.errorContainer : Theme.surfaceHigh
                     scale: pwrBtn.pressed ? 0.88 : 1.0
-                    Behavior on scale { SpringAnimation { spring: 6.0; damping: 0.35 } }
+                    Behavior on scale { enabled: Config.animationsEnabled; SpringAnimation { spring: 6.0; damping: 0.35 } }
                     Text { anchors.centerIn: parent; text: "󰐥"; color: pwrBtn.containsMouse ? Theme.fgOnErrorContainer : Theme.error; font.family: Theme.font; font.pixelSize: 15 }
                     MouseArea {
                         id: pwrBtn; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -111,9 +111,9 @@ PopupWindow {
                     radius: ShellState.wifiEnabled ? 28 : 16
                     color: ShellState.wifiEnabled ? Theme.primaryContainer : Theme.surfaceHigh
                     scale: wtM.pressed ? 0.94 : 1.0
-                    Behavior on radius { NumberAnimation { duration: 220; easing.type: Easing.OutBack } }
-                    Behavior on color { ColorAnimation { duration: 180 } }
-                    Behavior on scale { SpringAnimation { spring: 5.5; damping: 0.35 } }
+                    Behavior on radius { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(220); easing.type: Easing.OutBack } }
+                    Behavior on color { enabled: Config.animationsEnabled; ColorAnimation { duration: Motion.dur(180) } }
+                    Behavior on scale { enabled: Config.animationsEnabled; SpringAnimation { spring: 5.5; damping: 0.35 } }
 
                     RowLayout {
                         anchors.fill: parent; anchors.leftMargin: 14; anchors.rightMargin: 14; spacing: 10
@@ -130,7 +130,7 @@ PopupWindow {
                         Text {
                             text: "󰅀"
                             rotation: ShellState.expandedDrawer === "wifi" ? 180 : 0
-                            Behavior on rotation { NumberAnimation { duration: 220; easing.type: Easing.OutBack } }
+                            Behavior on rotation { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(220); easing.type: Easing.OutBack } }
                             color: ShellState.wifiEnabled ? Theme.fgOnPrimaryContainer : Theme.fgOnSurfaceVariant
                             font.family: Theme.font; font.pixelSize: 14
                         }
@@ -157,9 +157,9 @@ PopupWindow {
                     radius: !ShellState.isMuted ? 28 : 16
                     color: !ShellState.isMuted ? Theme.secondaryContainer : Theme.errorContainer
                     scale: atM.pressed ? 0.94 : 1.0
-                    Behavior on radius { NumberAnimation { duration: 220; easing.type: Easing.OutBack } }
-                    Behavior on color { ColorAnimation { duration: 180 } }
-                    Behavior on scale { SpringAnimation { spring: 5.5; damping: 0.35 } }
+                    Behavior on radius { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(220); easing.type: Easing.OutBack } }
+                    Behavior on color { enabled: Config.animationsEnabled; ColorAnimation { duration: Motion.dur(180) } }
+                    Behavior on scale { enabled: Config.animationsEnabled; SpringAnimation { spring: 5.5; damping: 0.35 } }
 
                     RowLayout {
                         anchors.fill: parent; anchors.leftMargin: 14; anchors.rightMargin: 14; spacing: 10
@@ -176,7 +176,7 @@ PopupWindow {
                         Text {
                             text: "󰅀"
                             rotation: ShellState.expandedDrawer === "audio" ? 180 : 0
-                            Behavior on rotation { NumberAnimation { duration: 220; easing.type: Easing.OutBack } }
+                            Behavior on rotation { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(220); easing.type: Easing.OutBack } }
                             color: !ShellState.isMuted ? Theme.fgOnSecondaryContainer : Theme.fgOnErrorContainer
                             font.family: Theme.font; font.pixelSize: 14
                         }
@@ -200,9 +200,9 @@ PopupWindow {
                     radius: ShellState.dndEnabled ? 28 : 16
                     color: ShellState.dndEnabled ? Theme.tertiaryContainer : Theme.surfaceHigh
                     scale: dndM.pressed ? 0.94 : 1.0
-                    Behavior on radius { NumberAnimation { duration: 220; easing.type: Easing.OutBack } }
-                    Behavior on color { ColorAnimation { duration: 180 } }
-                    Behavior on scale { SpringAnimation { spring: 5.5; damping: 0.35 } }
+                    Behavior on radius { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(220); easing.type: Easing.OutBack } }
+                    Behavior on color { enabled: Config.animationsEnabled; ColorAnimation { duration: Motion.dur(180) } }
+                    Behavior on scale { enabled: Config.animationsEnabled; SpringAnimation { spring: 5.5; damping: 0.35 } }
 
                     RowLayout {
                         anchors.fill: parent; anchors.leftMargin: 14; anchors.rightMargin: 14; spacing: 10
@@ -229,8 +229,8 @@ PopupWindow {
                     radius: 16
                     color: thM.containsMouse ? Theme.surfaceMax : Theme.surfaceHigh
                     scale: thM.pressed ? 0.94 : 1.0
-                    Behavior on color { ColorAnimation { duration: 160 } }
-                    Behavior on scale { SpringAnimation { spring: 5.5; damping: 0.35 } }
+                    Behavior on color { enabled: Config.animationsEnabled; ColorAnimation { duration: Motion.dur(160) } }
+                    Behavior on scale { enabled: Config.animationsEnabled; SpringAnimation { spring: 5.5; damping: 0.35 } }
 
                     RowLayout {
                         anchors.fill: parent; anchors.leftMargin: 14; anchors.rightMargin: 14; spacing: 10
@@ -261,7 +261,7 @@ PopupWindow {
                         implicitWidth: 32; implicitHeight: 32; radius: 16
                         color: ShellState.isMuted ? Theme.errorContainer : Theme.primaryContainer
                         scale: mqM.pressed ? 0.86 : 1.0
-                        Behavior on scale { SpringAnimation { spring: 6.0; damping: 0.35 } }
+                        Behavior on scale { enabled: Config.animationsEnabled; SpringAnimation { spring: 6.0; damping: 0.35 } }
                         Text {
                             anchors.centerIn: parent
                             text: ShellState.isMuted ? "󰖁" : (ShellState.volPct < 35 ? "󰕿" : (ShellState.volPct < 70 ? "󰖀" : "󰕾"))
@@ -275,7 +275,7 @@ PopupWindow {
                         id: sliderArea
                         Layout.fillWidth: true; implicitHeight: 30
                         property real ratio: Math.max(0, Math.min(1, ShellState.volPct / 150.0))
-                        Behavior on ratio { NumberAnimation { duration: sliderM.pressed ? 40 : 150; easing.type: Easing.OutCubic } }
+                        Behavior on ratio { enabled: Config.animationsEnabled; NumberAnimation { duration: sliderM.pressed ? 40 : 150; easing.type: Easing.OutCubic } }
                         property real handleX: ratio * Math.max(0, width - 6)
 
                         Rectangle {
@@ -293,8 +293,8 @@ PopupWindow {
                             x: sliderArea.handleX + (6 - width) / 2
                             width: sliderM.pressed ? 4 : 6; height: sliderM.pressed ? 30 : 24; radius: width / 2
                             color: ShellState.isMuted ? Theme.error : Theme.primary
-                            Behavior on width { NumberAnimation { duration: 110 } }
-                            Behavior on height { NumberAnimation { duration: 160; easing.type: Easing.OutBack } }
+                            Behavior on width { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(110) } }
+                            Behavior on height { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(160); easing.type: Easing.OutBack } }
                         }
 
                         MouseArea {
@@ -320,8 +320,8 @@ PopupWindow {
                 implicitHeight: isOpen ? (audioCol.implicitHeight + 20) : 0
                 opacity: isOpen ? 1.0 : 0.0
                 clip: true; radius: 20; color: Theme.surfaceHigh
-                Behavior on implicitHeight { NumberAnimation { duration: 280; easing.type: Easing.OutExpo } }
-                Behavior on opacity { NumberAnimation { duration: 180 } }
+                Behavior on implicitHeight { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(280); easing.type: Easing.OutExpo } }
+                Behavior on opacity { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(180) } }
 
                 ColumnLayout {
                     id: audioCol
@@ -419,8 +419,8 @@ PopupWindow {
                 implicitHeight: isOpen ? (wifiCol.implicitHeight + 20) : 0
                 opacity: isOpen ? 1.0 : 0.0
                 clip: true; radius: 20; color: Theme.surfaceHigh
-                Behavior on implicitHeight { NumberAnimation { duration: 280; easing.type: Easing.OutExpo } }
-                Behavior on opacity { NumberAnimation { duration: 180 } }
+                Behavior on implicitHeight { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(280); easing.type: Easing.OutExpo } }
+                Behavior on opacity { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(180) } }
 
                 ColumnLayout {
                     id: wifiCol
@@ -522,7 +522,7 @@ PopupWindow {
                             width: 34; height: 34
                             radius: (ShellState.activePlayer && ShellState.activePlayer.isPlaying) ? 11 : 17
                             color: Theme.tertiary
-                            Behavior on radius { NumberAnimation { duration: 180; easing.type: Easing.OutBack } }
+                            Behavior on radius { enabled: Config.animationsEnabled; NumberAnimation { duration: Motion.dur(180); easing.type: Easing.OutBack } }
                             Text { anchors.centerIn: parent; text: (ShellState.activePlayer && ShellState.activePlayer.isPlaying) ? "󰏤" : "󰐊"; color: Theme.fgOnPrimary; font.family: Theme.font; font.pixelSize: 15 }
                             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: if (ShellState.activePlayer && ShellState.activePlayer.canTogglePlaying) ShellState.activePlayer.togglePlaying() }
                         }
