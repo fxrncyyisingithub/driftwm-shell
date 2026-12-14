@@ -4,7 +4,6 @@ focus_follows_mouse = false
 
 autostart = [
     "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1",
-    "swaync",
     "wl-paste --type text --watch cliphist store",
     "wl-paste --type image --watch cliphist store",
     "quickshell"
@@ -64,16 +63,18 @@ scale = 1.0
 
 [keybindings]
 # Shell & Overlays (via Quickshell IPC)
-"mod+g" = "spawn qs ipc call shell toggleDashboard"
-"mod+m" = "spawn qs ipc call shell toggleMinimap"
-"mod+Escape" = "spawn qs ipc call shell togglePower"
-"mod+F1" = "spawn qs ipc call shell toggleCheatsheet"
-"mod+Shift+t" = "spawn qs ipc call shell cycleTheme"
-"mod+n" = "spawn swaync-client -t -sw"
+"mod+g" = "spawn drift-shell dashboard"
+"mod+m" = "spawn drift-shell minimap"
+"mod+Tab" = "spawn drift-shell switcher"
+"mod+Escape" = "spawn drift-shell power"
+"mod+F1" = "spawn drift-shell cheatsheet"
+"mod+Shift+t" = "spawn drift-shell theme"
+"mod+n" = "spawn drift-shell notifications"
 
 # App principali
 "mod+Return" = "spawn kitty"
-"mod+d" = "spawn qs ipc call shell toggleLauncher"
+"mod+d" = "spawn drift-shell launcher"
+"mod+comma" = "spawn drift-shell settings"
 "mod+b" = "spawn zen-browser"
 "mod+e" = "spawn kitty -e yazi"
 "mod+Shift+e" = "spawn emacs"
@@ -97,11 +98,12 @@ scale = 1.0
 # Reload
 "mod+Shift+c" = "reload-config"
 "mod+Shift+r" = "spawn sh -c 'killall quickshell; quickshell & disown'"
+"mod+Shift+l" = "spawn drift-shell lock"
 
 # Audio collegato al nostro OSD M3 nativo
-"XF86AudioRaiseVolume" = "spawn sh -c 'wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+ && qs ipc call shell showOsd'"
-"XF86AudioLowerVolume" = "spawn sh -c 'wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && qs ipc call shell showOsd'"
-"XF86AudioMute" = "spawn sh -c 'wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && qs ipc call shell showOsd'"
+"XF86AudioRaiseVolume" = "spawn drift-shell volume-up"
+"XF86AudioLowerVolume" = "spawn drift-shell volume-down"
+"XF86AudioMute" = "spawn drift-shell mute"
 
 [[window_rules]]
 app_id = "kitty"

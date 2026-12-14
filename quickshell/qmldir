@@ -1,12 +1,40 @@
-singleton I18n 1.0 I18n.qml
-singleton Theme 1.0 Theme.qml
+singleton Config 1.0 config/Config.qml
+singleton I18n 1.0 config/I18n.qml
+singleton Theme 1.0 config/Theme.qml
+singleton Motion 1.0 config/Motion.qml
 singleton ShellState 1.0 ShellState.qml
-CanvasMinimap 1.0 CanvasMinimap.qml
-ControlCenter 1.0 ControlCenter.qml
-Bar 1.0 Bar.qml
-Dashboard 1.0 Dashboard.qml
-MinimapOverlay 1.0 MinimapOverlay.qml
-PowerMenu 1.0 PowerMenu.qml
-Cheatsheet 1.0 Cheatsheet.qml
-Osd 1.0 Osd.qml
-Launcher 1.0 Launcher.qml
+singleton DriftService 1.0 services/DriftService.qml
+singleton AudioService 1.0 services/AudioService.qml
+singleton MediaService 1.0 services/MediaService.qml
+singleton SystemService 1.0 services/SystemService.qml
+singleton NetworkService 1.0 services/NetworkService.qml
+singleton WeatherService 1.0 services/WeatherService.qml
+CanvasMinimap 1.0 modules/minimap/CanvasMinimap.qml
+ControlCenter 1.0 modules/popovers/ControlCenter.qml
+Bar 1.0 modules/bar/Bar.qml
+Dashboard 1.0 modules/dashboard/Dashboard.qml
+MinimapOverlay 1.0 modules/minimap/MinimapOverlay.qml
+PowerMenu 1.0 modules/power/PowerMenu.qml
+Cheatsheet 1.0 modules/cheatsheet/Cheatsheet.qml
+Osd 1.0 modules/osd/Osd.qml
+Launcher 1.0 modules/launcher/Launcher.qml
+Settings 1.0 modules/settings/Settings.qml
+M3Ripple 1.0 components/M3Ripple.qml
+M3Surface 1.0 components/M3Surface.qml
+M3Button 1.0 components/M3Button.qml
+M3IconButton 1.0 components/M3IconButton.qml
+M3Switch 1.0 components/M3Switch.qml
+M3Slider 1.0 components/M3Slider.qml
+M3Chip 1.0 components/M3Chip.qml
+M3TextField 1.0 components/M3TextField.qml
+M3ListItem 1.0 components/M3ListItem.qml
+M3Progress 1.0 components/M3Progress.qml
+singleton NotificationService 1.0 services/NotificationService.qml
+NotificationPopups 1.0 modules/notifications/NotificationPopups.qml
+NotificationCenter 1.0 modules/notifications/NotificationCenter.qml
+LockScreen 1.0 modules/lockscreen/LockScreen.qml
+ClockPopover 1.0 modules/popovers/ClockPopover.qml
+MediaPopover 1.0 modules/popovers/MediaPopover.qml
+singleton ShaderService 1.0 services/ShaderService.qml
+WindowSwitcher 1.0 modules/switcher/WindowSwitcher.qml
+singleton CavaService 1.0 services/CavaService.qml

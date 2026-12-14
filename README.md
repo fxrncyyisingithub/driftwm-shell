@@ -1,39 +1,53 @@
 # driftwm-m3-dots
 
-Material 3 Expressive desktop environment for **[driftwm](https://github.com/driftr-wm/driftwm)** powered by **Quickshell** and a procedural deep-space GLSL shader.
+A modular, native **Material 3 Expressive** desktop environment built with **Quickshell** for the infinite 2D canvas Wayland compositor **`driftwm`**.
 
-## Highlights
+## Architecture
 
-- **Procedural Deep-Space Shader (`bg.glsl`)**: Resolution-independent volumetric star with optical diffraction spikes, Keplerian accretion disk, gravitational lensing, and multi-layer parallax stars. Includes an Eco toggle for static mode.
-- **Modular Quickshell UI**:
-  - **Multi-Monitor Floating Bar**: Launcher FAB, canvas bookmark jump-pads, Wayland taskbar, live MPRIS media pill, canvas telemetry chip, native SystemTray, and unified status capsule.
-  - **Expressive Control Center**: Morphing 2x2 Quick Settings tiles, split-track volume slider, built-in per-app PipeWire volume mixer, output switcher, and Wi-Fi scanner.
-  - **Central Dashboard (`Super + G`)**: Live CPU/RAM/GPU telemetry (NVIDIA + AMD/Intel), interactive 2D canvas minimap, MPRIS player with album art, calendar, utility dock (Screenshot, Screen OCR, Color Picker, Clipboard, Eco Shader), live M3 theme switcher (Violet, Rose, Sage, Indigo), and instant `IT`/`EN` toggle.
-  - **Built-in M3 Launcher (`Super + D`)**: App search with inline calculator (`= expr`), shell runner (`> cmd`), and canvas/window jump (`@ target`).
-  - **2D Canvas Radar (`Super + M`)**, **Power Menu (`Super + Esc`)**, **Localized Keybind Cheatsheet (`Super + F1`)**, and **Native Volume OSD**.
-
-## Quick Install (Arch Linux)
-
-```bash
-git clone https://github.com/YOUR_USERNAME/driftwm-m3-dots.git
-cd driftwm-m3-dots
-./install.sh --deps
+```text
+quickshell/
+├── shell.qml                  # ShellRoot, IPC surface, lazy Loaders
+├── ShellState.qml             # Overlay router & compatibility facade
+├── config/                    # Config schema, Theme (Matugen), Motion tokens, I18n (IT/EN)
+├── services/                  # DriftService, AudioService (PipeWire), MediaService,
+│                              # NotificationService, CavaService, ShaderService,
+│                              # SystemService, NetworkService, WeatherService
+├── components/                # Reusable M3 Expressive primitives (Ripple, Surface, Buttons, Sliders...)
+└── modules/
+    ├── bar/                   # Adaptive top/bottom bar with bookmarks, taskbar, Cava & tray
+    ├── dashboard/             # 3-column Bento dashboard (telemetry, quick controls, media, minimap, notes)
+    ├── minimap/               # Interactive 2D canvas minimap (window drag & drop, off-screen radar, bookmarks)
+    ├── switcher/              # Spatial window switcher (Super+Tab) with relative direction & distance
+    ├── notifications/         # Native freedesktop notification server, toasts & history center
+    ├── lockscreen/            # Native WlSessionLock + PAM lockscreen
+    ├── popovers/              # Edge-anchored Clock/Calendar/Notifications, Media & Control Center popovers
+    ├── osd/                   # Multi-mode OSD (Volume, Canvas Zoom, Keyboard Layout)
+    ├── launcher/              # App launcher with calculator (=), shell runner (>), and canvas jump (@)
+    ├── settings/              # Sidebar-navigated Settings & Shader Studio
+    ├── cheatsheet/            # Keybinding reference overlay
+    └── power/                 # Session power menu
 ```
 
-Omit `--deps` if you already have `driftwm`, `quickshell-git`, and `ttf-jetbrains-mono-nerd` installed.
+## Keybindings (`driftwm`)
 
-## Keybindings
-
-| Shortcut | Action |
+| Keybind | Action |
 | :--- | :--- |
-| `Super + Enter` | Terminal (`kitty`) |
-| `Super + D` | M3 Launcher (`=`, `>`, `@` modes) |
-| `Super + G` | Central Dashboard |
-| `Super + M` | 2D Canvas Minimap |
-| `Super + F1` | Keybindings Cheatsheet (auto `IT`/`EN`) |
-| `Super + Esc` | Power Menu (`L`/`S`/`E`/`R`/`P`) |
-| `Super + Shift + T` | Cycle M3 Color Palette |
-| `Super + 1..4` | Jump to Canvas Bookmark |
-| `Super + A` / `W` / `Z` | Origin `[0,0]` / Overview / Fit Window |
-| `Super + V` / `Shift+O` / `Shift+P` | Clipboard / Screen OCR / Color Picker |
-| `Super + Shift + C` / `R` | Reload DriftWM / Restart Quickshell |
+| `Super + Return` | Terminal (`kitty`) |
+| `Super + D` | M3 App / Calc / Canvas Launcher |
+| `Super + G` | Bento Dashboard |
+| `Super + M` | 2D Spatial Canvas Minimap |
+| `Super + Tab` | Spatial Window Switcher |
+| `Super + N` | Native Notification Center |
+| `Super + ,` | Shell Settings & Shader Studio |
+| `Super + Shift + T` | Cycle Material 3 Palette |
+| `Super + Shift + L` | Native PAM Lockscreen |
+| `Super + F1` | Keybindings Cheatsheet |
+| `Super + Escape` | Power Menu |
+
+## Installation
+
+```bash
+git clone https://github.com/fxrncyy/driftwm-m3-dots.git
+cd driftwm-m3-dots
+./install.sh --deps   # Arch / CachyOS dependencies + config backup + install
+```

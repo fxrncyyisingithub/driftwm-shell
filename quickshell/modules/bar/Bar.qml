@@ -3,7 +3,7 @@ import Quickshell.Wayland
 import Quickshell.Services.SystemTray
 import QtQuick
 import QtQuick.Layouts
-import "."
+import "../.."
 
 Variants {
     model: Quickshell.screens
@@ -13,8 +13,8 @@ Variants {
         required property var modelData
         screen: modelData
 
-        anchors { top: true; left: true; right: true }
-        implicitHeight: 54
+        anchors { top: Config.barPosition !== "bottom"; bottom: Config.barPosition === "bottom"; left: true; right: true }
+        implicitHeight: Config.barHeight
         color: "transparent"
 
         Item {
@@ -31,6 +31,7 @@ Variants {
 
                 // Launcher FAB
                 Rectangle {
+                    visible: Config.barShowLogo
                     implicitWidth: 38; implicitHeight: 38
                     radius: fabM.pressed ? 12 : (fabM.containsMouse ? 15 : 19)
                     color: fabM.containsMouse ? Theme.primary : Theme.primaryContainer
@@ -39,7 +40,7 @@ Variants {
                     Behavior on radius { NumberAnimation { duration: 180; easing.type: Easing.OutBack } }
                     Behavior on scale { SpringAnimation { spring: 5.5; damping: 0.35 } }
 
-                    Text { anchors.centerIn: parent; text: "󰣇"; color: fabM.containsMouse ? Theme.fgOnPrimary : Theme.fgOnPrimaryContainer; font.family: Theme.font; font.pixelSize: 17 }
+                    Text { anchors.centerIn: parent; text: Config.logoGlyph; color: fabM.containsMouse ? Theme.fgOnPrimary : Theme.fgOnPrimaryContainer; font.family: Theme.font; font.pixelSize: 17 }
                     MouseArea {
                         id: fabM; anchors.fill: parent; hoverEnabled: true; acceptedButtons: Qt.LeftButton | Qt.RightButton; cursorShape: Qt.PointingHandCursor
                         onClicked: (m) => {
@@ -49,8 +50,25 @@ Variants {
                     }
                 }
 
+                // Dashboard Quick Button
+                Rectangle {
+                    implicitWidth: 38; implicitHeight: 38
+                    radius: ShellState.dashboardOpen ? 14 : 19
+                    color: ShellState.dashboardOpen ? Theme.secondaryContainer : (dashM.containsMouse ? Theme.surfaceHigh : Theme.surfaceContainer)
+                    scale: dashM.pressed ? 0.92 : 1.0
+                    Behavior on color { ColorAnimation { duration: 160 } }
+                    Behavior on radius { NumberAnimation { duration: 180; easing.type: Easing.OutBack } }
+
+                    Text { anchors.centerIn: parent; text: "󰕮"; color: ShellState.dashboardOpen ? Theme.fgOnSecondaryContainer : Theme.fgOnSurfaceVariant; font.family: Theme.mono; font.pixelSize: 15 }
+                    MouseArea {
+                        id: dashM; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                        onClicked: ShellState.toggleDashboard()
+                    }
+                }
+
                 // Jump-Pad Zone Canvas [1..4]
                 Rectangle {
+                    visible: Config.barShowBookmarks
                     implicitHeight: 38
                     implicitWidth: bmRow.implicitWidth + 10
                     radius: 19
@@ -91,7 +109,7 @@ Variants {
 
                 // Taskbar Wayland
                 Rectangle {
-                    visible: ToplevelManager.toplevels.values.length > 0
+                    visible: Config.barShowTasks && ToplevelManager.toplevels.values.length > 0
                     implicitHeight: 38
                     implicitWidth: Math.min(440, taskRow.implicitWidth + 10)
                     radius: 19
@@ -177,7 +195,7 @@ Variants {
                     implicitHeight: 38
                     implicitWidth: cRow.implicitWidth + 26
                     radius: 19
-                    color: ShellState.dashboardOpen ? Theme.primaryContainer : (cM.containsMouse ? Theme.surfaceHigh : Theme.surfaceContainer)
+                    color: (ShellState.clockPopoverOpen && ShellState.clockPopoverScreen === barWindow.modelData) ? Theme.primaryContainer : (cM.containsMouse ? Theme.surfaceHigh : Theme.surfaceContainer)
                     scale: cM.pressed ? 0.94 : 1.0
                     Behavior on color { ColorAnimation { duration: 180 } }
                     Behavior on scale { SpringAnimation { spring: 5.5; damping: 0.38 } }
@@ -187,27 +205,27 @@ Variants {
                         anchors.centerIn: parent
                         spacing: 9
 
-                        Text { anchors.verticalCenter: parent.verticalCenter; text: Qt.formatDateTime(ShellState.now, "HH:mm"); color: ShellState.dashboardOpen ? Theme.fgOnPrimaryContainer : Theme.fgOnSurface; font.family: Theme.font; font.pixelSize: 13; font.bold: true }
+                        Text { anchors.verticalCenter: parent.verticalCenter; text: I18n.formatTime(ShellState.now, Config.clockFormat); color: (ShellState.clockPopoverOpen && ShellState.clockPopoverScreen === barWindow.modelData) ? Theme.fgOnPrimaryContainer : Theme.fgOnSurface; font.family: Theme.mono; font.pixelSize: 13; font.bold: true }
                         Rectangle { width: 4; height: 4; radius: 2; anchors.verticalCenter: parent.verticalCenter; color: Theme.primary }
-                        Text { anchors.verticalCenter: parent.verticalCenter; text: I18n.locale.toString(ShellState.now, "ddd dd MMM"); color: ShellState.dashboardOpen ? Theme.fgOnPrimaryContainer : Theme.fgOnSurfaceVariant; font.family: Theme.font; font.pixelSize: 11 }
+                        Text { anchors.verticalCenter: parent.verticalCenter; text: I18n.locale.toString(ShellState.now, "ddd dd MMM"); color: (ShellState.clockPopoverOpen && ShellState.clockPopoverScreen === barWindow.modelData) ? Theme.fgOnPrimaryContainer : Theme.fgOnSurfaceVariant; font.family: Theme.font; font.pixelSize: 11 }
                     }
 
                     MouseArea {
                         id: cM; anchors.fill: parent; hoverEnabled: true; acceptedButtons: Qt.LeftButton | Qt.RightButton; cursorShape: Qt.PointingHandCursor
                         onClicked: (m) => {
-                            if (m.button === Qt.RightButton) Quickshell.execDetached(["swaync-client", "-t", "-sw"]);
-                            else ShellState.toggleDashboard();
+                            if (m.button === Qt.RightButton) ShellState.toggleDashboard();
+                            else ShellState.toggleClockPopover(barWindow.modelData);
                         }
                     }
                 }
 
                 // Mini-Media Pill Live (appare solo quando suona qualcosa)
                 Rectangle {
-                    visible: ShellState.activePlayer !== null && ShellState.activePlayer.trackTitle !== ""
+                    visible: Config.barShowMedia && ShellState.activePlayer !== null && ShellState.activePlayer.trackTitle !== ""
                     implicitHeight: 38
                     implicitWidth: Math.min(210, mmRow.implicitWidth + 22)
                     radius: 19
-                    color: mmM.containsMouse ? Theme.tertiaryContainer : Theme.surfaceContainer
+                    color: (ShellState.mediaPopoverOpen && ShellState.mediaPopoverScreen === barWindow.modelData) ? Theme.tertiaryContainer : (mmM.containsMouse ? Theme.surfaceHigh : Theme.surfaceContainer)
                     clip: true
                     Behavior on color { ColorAnimation { duration: 160 } }
 
@@ -220,9 +238,27 @@ Variants {
                             text: (ShellState.activePlayer && ShellState.activePlayer.isPlaying) ? "󰏤" : "󰐊"
                             color: Theme.tertiary; font.family: Theme.font; font.pixelSize: 13
                         }
+                        Row {
+                            visible: CavaService.active
+                            anchors.verticalCenter: parent.verticalCenter
+                            spacing: 2
+                            height: 14
+                            Repeater {
+                                model: CavaService.bars.slice(0, 5)
+                                delegate: Rectangle {
+                                    required property real modelData
+                                    anchors.bottom: parent.bottom
+                                    width: 2.5
+                                    height: Math.max(3, Math.min(14, (modelData / 100.0) * 14))
+                                    radius: 1.25
+                                    color: Theme.tertiary
+                                    Behavior on height { NumberAnimation { duration: 75 } }
+                                }
+                            }
+                        }
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
-                            width: Math.min(155, implicitWidth)
+                            width: Math.min(145, implicitWidth)
                             elide: Text.ElideRight
                             text: ShellState.activePlayer ? ShellState.activePlayer.trackTitle : ""
                             color: Theme.fgOnSurface; font.family: Theme.font; font.pixelSize: 11; font.bold: true
@@ -230,8 +266,14 @@ Variants {
                     }
 
                     MouseArea {
-                        id: mmM; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                        onClicked: if (ShellState.activePlayer && ShellState.activePlayer.canTogglePlaying) ShellState.activePlayer.togglePlaying()
+                        id: mmM; anchors.fill: parent; hoverEnabled: true; acceptedButtons: Qt.LeftButton | Qt.MiddleButton; cursorShape: Qt.PointingHandCursor
+                        onClicked: (m) => {
+                            if (m.button === Qt.MiddleButton) {
+                                if (ShellState.activePlayer && ShellState.activePlayer.canTogglePlaying) ShellState.activePlayer.togglePlaying();
+                            } else {
+                                ShellState.toggleMediaPopover(barWindow.modelData);
+                            }
+                        }
                         onWheel: (w) => {
                             if (!ShellState.activePlayer) return;
                             if (w.angleDelta.y > 0 && ShellState.activePlayer.canGoNext) ShellState.activePlayer.next();
@@ -249,6 +291,7 @@ Variants {
 
                 // Chip Canvas (SX -> Minimappa 2D | DX -> Fit All | Mid -> [0,0])
                 Rectangle {
+                    visible: Config.barShowCanvas
                     implicitHeight: 38
                     implicitWidth: rRow.implicitWidth + 22
                     radius: 19
@@ -275,7 +318,7 @@ Variants {
 
                 // SystemTray Nativo Wayland (Steam, Discord, ecc.)
                 Rectangle {
-                    visible: SystemTray.items.values.length > 0
+                    visible: Config.barShowTray && SystemTray.items.values.length > 0
                     implicitHeight: 38
                     implicitWidth: trayRow.implicitWidth + 16
                     radius: 19
@@ -318,6 +361,7 @@ Variants {
 
                 // Pillola Unificata Sistema (Wi-Fi + Audio + DND)
                 Rectangle {
+                    visible: Config.barShowStatus
                     property bool activeState: ShellState.controlOpen && ShellState.controlScreen === barWindow.modelData
                     implicitHeight: 38
                     implicitWidth: sysRow.implicitWidth + 24
@@ -366,7 +410,7 @@ Variants {
                         id: sM; anchors.fill: parent; hoverEnabled: true; acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton; cursorShape: Qt.PointingHandCursor
                         onClicked: (m) => {
                             if (m.button === Qt.MiddleButton) ShellState.toggleMute();
-                            else if (m.button === Qt.RightButton) Quickshell.execDetached(["swaync-client", "-t", "-sw"]);
+                            else if (m.button === Qt.RightButton) ShellState.toggleNotifications();
                             else ShellState.toggleControl(barWindow.modelData);
                         }
                         onWheel: (w) => ShellState.setVolume(ShellState.volPct + (w.angleDelta.y > 0 ? 5 : -5))

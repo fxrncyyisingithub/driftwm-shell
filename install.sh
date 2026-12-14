@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
-if [[ "$1" == "--deps" ]]; then
-    PKGS="driftwm kitty swaync swaylock grim slurp wl-clipboard cliphist tesseract tesseract-data-eng tesseract-data-ita libnotify jq playerctl ttf-jetbrains-mono-nerd"
+if [[ "${1:-}" == "--deps" ]]; then
+    PKGS="driftwm kitty grim slurp wl-clipboard cliphist tesseract tesseract-data-eng tesseract-data-ita libnotify jq playerctl matugen cava inter-font ttf-jetbrains-mono-nerd"
     AUR_PKGS="quickshell-git hyprpicker"
     if command -v doas >/dev/null 2>&1; then
         doas pacman -S --needed $PKGS
@@ -19,20 +19,31 @@ if [[ "$1" == "--deps" ]]; then
 fi
 
 BACKUP="$HOME/.config/backup-driftwm-$(date +%Y%m%d_%H%M%S)"
-for dir in driftwm quickshell fuzzel swaync; do
+for dir in driftwm quickshell fuzzel matugen; do
     if [ -d "$HOME/.config/$dir" ]; then
         mkdir -p "$BACKUP"
         cp -r "$HOME/.config/$dir" "$BACKUP/"
     fi
 done
 
-mkdir -p ~/.config/{driftwm/scripts,quickshell,fuzzel,swaync}
+mkdir -p ~/.config/{driftwm/scripts,quickshell,fuzzel,matugen/templates,kitty,yazi,gtk-3.0,gtk-4.0}
+mkdir -p ~/.local/bin
+
+cp -r matugen/* ~/.config/matugen/
 cp driftwm/config.toml driftwm/bg.glsl ~/.config/driftwm/
 cp driftwm/scripts/* ~/.config/driftwm/scripts/
-chmod +x ~/.config/driftwm/scripts/*.py ~/.config/driftwm/scripts/*.sh
-cp quickshell/* ~/.config/quickshell/
-cp fuzzel/fuzzel.ini ~/.config/fuzzel/
-cp swaync/style.css ~/.config/swaync/
+chmod +x ~/.config/driftwm/scripts/* 2>/dev/null || true
+
+if [ -f driftwm/scripts/drift-shell ]; then
+    cp driftwm/scripts/drift-shell ~/.local/bin/drift-shell
+    chmod +x ~/.local/bin/drift-shell
+fi
+
+rm -rf ~/.config/quickshell/{config,services,components,modules,shell.qml,ShellState.qml,qmldir}
+cp -r quickshell/* ~/.config/quickshell/
+
+[ -f fuzzel/fuzzel.ini ] && cp fuzzel/fuzzel.ini ~/.config/fuzzel/
+[ -d kitty ] && cp -r kitty/* ~/.config/kitty/
 
 echo "Done. Backup saved to $BACKUP (if any existed)."
-echo "Reload DriftWM with Super+Shift+C and Quickshell with Super+Shift+R."
+echo "Make sure ~/.local/bin is in your PATH, then reload DriftWM (Super+Shift+C) and Quickshell (Super+Shift+R)."

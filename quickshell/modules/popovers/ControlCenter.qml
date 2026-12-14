@@ -1,7 +1,7 @@
 import Quickshell
 import QtQuick
 import QtQuick.Layouts
-import "."
+import "../.."
 
 PopupWindow {
     id: controlPopup
@@ -57,14 +57,14 @@ PopupWindow {
                     spacing: 1
                     Layout.fillWidth: true
                     Text {
-                        text: Qt.formatDateTime(ShellState.now, "HH:mm")
+                        text: I18n.formatTime(ShellState.now, Config.clockFormat)
                         color: Theme.fgOnSurface
                         font.family: Theme.font
                         font.pixelSize: 20
                         font.bold: true
                     }
                     Text {
-                        text: ShellState.netIp !== "" ? `${ShellState.netIp} · ${ShellState.kbLayout.toUpperCase()}` : `Offline · ${ShellState.kbLayout.toUpperCase()}`
+                        text: ShellState.netIp !== "" ? `${ShellState.netIp} · ${ShellState.kbLayout.toUpperCase()}` : `${I18n.s.offline} · ${ShellState.kbLayout.toUpperCase()}`
                         color: Theme.fgOnSurfaceVariant
                         font.family: Theme.font
                         font.pixelSize: 10
@@ -218,7 +218,7 @@ PopupWindow {
                         id: dndM; anchors.fill: parent; cursorShape: Qt.PointingHandCursor
                         onClicked: {
                             ShellState.dndEnabled = !ShellState.dndEnabled;
-                            Quickshell.execDetached(["swaync-client", "-d"]);
+                            ShellState.toggleDnd();
                         }
                     }
                 }
@@ -234,11 +234,11 @@ PopupWindow {
 
                     RowLayout {
                         anchors.fill: parent; anchors.leftMargin: 14; anchors.rightMargin: 14; spacing: 10
-                        Text { text: Theme.current.icon; color: Theme.primary; font.family: Theme.font; font.pixelSize: 18 }
+                        Text { text: Theme.schemeIcon; color: Theme.primary; font.family: Theme.font; font.pixelSize: 18 }
                         ColumnLayout {
                             spacing: 1; Layout.fillWidth: true
                             Text { text: I18n.s.themeTitle; color: Theme.fgOnSurface; font.family: Theme.font; font.pixelSize: 12; font.bold: true }
-                            Text { text: Theme.current.name; color: Theme.primary; font.family: Theme.font; font.pixelSize: 10 }
+                            Text { text: Theme.schemeName; color: Theme.primary; font.family: Theme.font; font.pixelSize: 10 }
                         }
                     }
 

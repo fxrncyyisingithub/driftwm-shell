@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+# drift-shell — thin, stable CLI over the Quickshell IPC surface.
+# Keybindings should call this instead of raw `qs ipc call shell ...`.
+set -euo pipefail
+
+QS_BIN="${QS_BIN:-qs}"
+
+usage() {
+    cat <<'EOF'
+drift-shell — control the driftwm Material 3 shell
+
+Usage: drift-shell <command>
+
+Overlays
+  launcher | dashboard | settings | minimap | power | cheatsheet | control
+  notifications         notification centre
+  dnd                   toggle do-not-disturb
+  close                 close every overlay
+  osd                   show the volume OSD
+
+Lock
+  lock | unlock         session lock (native PAM)
+
+Theme & input
+  theme                 cycle the M3 palette
+  lang                  toggle IT / EN
+  scan-wifi             rescan Wi-Fi networks
+
+Canvas & system
+  screenshot            capture the active canvas view
+  refresh               refresh driftwm / network / weather
+  state                 print a JSON debug snapshot
+
+Audio
+  volume-up | volume-down | mute
+
+Other
+  ipc <function> [args] call any shell IPC function directly
+  help                  this message
+EOF
+}
+
+ipc() { "$QS_BIN" ipc call shell "$1"; }
+
+cmd="${1:-help}"
+shift || true
+
+case "$cmd" in
+    launcher|toggle-launcher)     ipc toggleLauncher ;;
+    dashboard|toggle-dashboard)   ipc toggleDashboard ;;
+    settings|toggle-settings)     ipc toggleSettings ;;
+    minimap|toggle-minimap)       ipc toggleMinimap ;;
+    switcher|toggle-switcher)     ipc toggleSwitcher ;;
+    power|toggle-power)           ipc togglePower ;;
+    cheatsheet|toggle-cheatsheet) ipc toggleCheatsheet ;;
+    control|control-center)       ipc toggleControl ;;
+    notifications|notification-center) ipc toggleNotifications ;;
+    dnd|toggle-dnd)               ipc toggleDnd ;;
+    dismiss-notifications)        ipc dismissNotifications ;;
+    lock)                         ipc lock ;;
+    unlock)                       ipc unlock ;;
+    close|close-all)              ipc closeAll ;;
+    osd|show-osd)                 ipc showOsd ;;
+    theme|cycle-theme)            ipc cycleTheme ;;
+    lang|toggle-lang)             ipc cycleLang ;;
+    scan-wifi)                    ipc scanWifi ;;
+    screenshot)                   ipc screenshot ;;
+    refresh)                      ipc refresh ;;
+    state|debug)                  ipc state ;;
+
+    volume-up)
+        wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+
+        ipc showOsd ;;
+    volume-down)
+        wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+        ipc showOsd ;;
+    mute)
+        wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+        ipc showOsd ;;
+
+    ipc)
+        "$QS_BIN" ipc call shell "$@" ;;
+    help|-h|--help)
+        usage ;;
+    *)
+        echo "drift-shell: unknown command '$cmd'" >&2
+        usage >&2
+        exit 1 ;;
+esac
